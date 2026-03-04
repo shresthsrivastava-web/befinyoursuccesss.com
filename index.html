@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Work With Muskan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Outfit', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffffff;   /* White Background */
+    padding:20px;
+    color:#111;
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+}
+
+.hidden{
+    display:none;
+}
+
+.fade{
+    animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* PROFILE CARD */
+
+.profile{
+    text-align:center;
+    background:#ffffff;
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.profile img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:4px solid #eee;
+}
+
+.profile h1{
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.profile p{
+    margin-bottom:30px;
+    color:#555;
+}
+
+.btn{
+    padding:14px 40px;
+    border-radius:50px;
+    border:none;
+    background:black;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    opacity:0.85;
+}
+
+/* FORM CARD */
+
+.form-card{
+    background:#ffffff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.form-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.form-title span{
+    font-size:26px;
+    font-weight:700;
+}
+
+.title-line{
+    width:60px;
+    height:3px;
+    background:black;
+    margin:10px auto 0;
+    border-radius:5px;
+}
+
+/* INPUT STYLE */
+
+.input-group{
+    position:relative;
+}
+
+.input-group i{
+    position:absolute;
+    top:14px;
+    left:15px;
+    color:#888;
+}
+
+.form-card input,
+.form-card select{
+    width:100%;
+    padding:14px 14px 14px 45px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    background:#f9f9f9;
+    color:#111;
+    font-size:14px;
+}
+
+.form-card input:focus,
+.form-card select:focus{
+    outline:none;
+    border:1px solid black;
+    background:#fff;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border-radius:50px;
+    border:none;
+    background:black;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    opacity:0.85;
+}
+
+/* SUCCESS */
+
+.success-card{
+    text-align:center;
+    background:#ffffff;
+    padding:60px 30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.success-box{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:15px;
+    color:green;
+}
+
+.success-text{
+    font-size:16px;
+    color:#555;
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+    .profile, .form-card{
+        padding:25px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="page1" class="profile fade">
+    <img src="photo2.jpg" alt="Muskan">
+    <h1>Let’s Work With Muskan</h1>
+    <p>Start your part-time earning journey using social media.</p>
+    <button class="btn" onclick="showForm()">Start Survey</button>
+</div>
+
+<div id="page2" class="hidden">
+    <div class="form-card fade">
+        <div class="form-title">
+            <span>Fill Your Details</span>
+            <div class="title-line"></div>
+        </div>
+
+        <form onsubmit="submitForm(event)">
+            <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-calendar"></i>
+                <input type="number" placeholder="Age" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-phone"></i>
+                <input type="tel" placeholder="Mobile Number" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-briefcase"></i>
+                <input type="text" placeholder="What do you do ?" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-venus-mars"></i>
+                <select required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-map-marker-alt"></i>
+                <input type="text" placeholder="State" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-city"></i>
+                <input type="text" placeholder="City" required>
+            </div>
+
+            <button type="submit" class="submit-btn">SUBMIT</button>
+        </form>
+    </div>
+</div>
+
+<div id="page3" class="hidden">
+    <div class="success-card fade">
+        <div class="success-box">Submitted ✅</div>
+        <div class="success-text">
+            Thanks for completing this form
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+function showForm(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function submitForm(e){
+    e.preventDefault();
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
